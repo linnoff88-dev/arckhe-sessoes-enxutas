@@ -15,7 +15,7 @@ Uso:
 import argparse, collections, glob, json, os, sys, time
 
 PESO = {"entrada": 1.0, "grava5m": 1.25, "grava1h": 2.0, "le": 0.1, "saida": 5.0}
-BASES = ["~/.claude/projects", "~/.claude-inematds/projects"]
+BASES = ["~/.claude/projects", "~/.claude-linnoff88-dev/projects"]
 
 
 def soma_sessao(caminho):

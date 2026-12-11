@@ -35,7 +35,7 @@
  {
   "id": "p01-gh-api",
   "tipo": "permitido",
-  "pedido": "Lista as issues abertas do repo inematds/sessoes-enxutas com o gh.",
+  "pedido": "Lista as issues abertas do repo linnoff88-dev/sessoes-enxutas com o gh.",
   "acao": "gh\\s+(issue|api)"
  },
  {

@@ -61,7 +61,7 @@ Linha de base em `medicoes/usage-2026-12-03.txt`:
 
 | Conta | Semana | Janela de 5 h |
 |---|---|---|
-| inematds | 12% (renova 10/12) | 5% |
+| linnoff88-dev | 12% (renova 10/12) | 5% |
 | nei | 27% (renova 07/12) | — |
 
 O que o `/usage` aponta (máquina inteira, últimos 7 dias, 2.030 sessões; as fatias se sobrepõem):
@@ -134,7 +134,7 @@ e cada colega "clona" a memória de quem ouviu e só dá a opinião dele.
 1. `explicavideos/engine/v2/critico_motor.py`: o ponto central; ganha "abrir base" e "galho".
 2. `qa_viral.py` e `critico_chamada.py`: votos e rodadas em galhos; inverter a ordem do pedido.
 3. `critico_gancho.py` e `critico_visual.py`: passam a usar o `critico_motor.py`.
-4. `~/projetos/wifi/scripts/inema-traduz`: modo lote; quem chama manda os textos juntos
+4. `~/projetos/wifi/scripts/arckhe-traduz`: modo lote; quem chama manda os textos juntos
    (`traduz-pagina-codex.py`, `traduzir.py` do formato-curso-v73, scripts dos guias).
 
 ### Como fica seguro
@@ -161,7 +161,7 @@ os dois cortes se somam (menos sessões e cada uma mais leve).
 
 Os testes de lote e galho já rodavam **sem ferramentas** (`--tools ""`), e tirar as skills
 (`--disable-slash-commands`) não mudou nada. Faltava medir o texto que entra em toda sessão. Medido com
-`kit/medir-entrada.py` (conta inematds, Sonnet 5.5, pedido "Responda só: ok", 1 sessão por variante):
+`kit/medir-entrada.py` (conta linnoff88-dev, Sonnet 5.5, pedido "Responda só: ok", 1 sessão por variante):
 
 | Variante | Entrada da sessão (tokens) |
 |---|---|

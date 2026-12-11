@@ -2,20 +2,20 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Sessões enxutas](guia/assets/banner.jpg)](https://inematds.github.io/sessoes-enxutas/guia/)
+[![Sessões enxutas](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sessoes-enxutas/guia/)
 
 ## O que é
 
-Um estudo aberto do INEMA sobre por que o limite do Claude acaba antes da hora quando há rotinas automáticas (nos sistemas do INEMA, elas são 60% do gasto da semana). Nas rotinas, cada tarefa abre uma sessão nova do Claude Code, que grava uns 21 mil tokens antes de começar. Medimos 4.426 sessões numa semana, testamos 11 jeitos de abrir com tarefas de verdade e propomos as mudanças com número: juntar tarefas num pedido (lote) ou abrir uma sessão base e bifurcar dela. Precisa só do Claude Code pela assinatura; nada usa API.
+Um estudo aberto do ARCKHÉ AI sobre por que o limite do Claude acaba antes da hora quando há rotinas automáticas (nos sistemas do ARCKHÉ AI, elas são 60% do gasto da semana). Nas rotinas, cada tarefa abre uma sessão nova do Claude Code, que grava uns 21 mil tokens antes de começar. Medimos 4.426 sessões numa semana, testamos 11 jeitos de abrir com tarefas de verdade e propomos as mudanças com número: juntar tarefas num pedido (lote) ou abrir uma sessão base e bifurcar dela. Precisa só do Claude Code pela assinatura; nada usa API.
 
 ## 📖 Guia
 
-Guia completo (o estudo explicado, com os números): **https://inematds.github.io/sessoes-enxutas/guia/**
+Guia completo (o estudo explicado, com os números): **https://linnoff88-dev.github.io/arckhe-sessoes-enxutas/guia/**
 
 ## Para colar na sua IA
 
 ```
-Leia o repositório https://github.com/inematds/sessoes-enxutas (o README e a pasta kit). Rode o medir.py nos registros do meu Claude Code e me diga, em linguagem simples, quais rotinas abrem mais sessões, quanto cada uma gasta e quanto disso é só para abrir a sessão. Depois me diga, para cada rotina, se ela serve para lote (tarefas que não opinam) ou para sessão base com bifurcações (opiniões que precisam ficar independentes), e quanto eu economizaria por semana. Não mude nenhum programa meu antes do meu sim. Com o meu sim: rode o testar.py com textos de uma tarefa minha (opções --textos e --pedido), estime a economia da semana com o gasto que o medir.py mostrou, e mude uma rotina por vez, medindo antes e depois.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-sessoes-enxutas (o README e a pasta kit). Rode o medir.py nos registros do meu Claude Code e me diga, em linguagem simples, quais rotinas abrem mais sessões, quanto cada uma gasta e quanto disso é só para abrir a sessão. Depois me diga, para cada rotina, se ela serve para lote (tarefas que não opinam) ou para sessão base com bifurcações (opiniões que precisam ficar independentes), e quanto eu economizaria por semana. Não mude nenhum programa meu antes do meu sim. Com o meu sim: rode o testar.py com textos de uma tarefa minha (opções --textos e --pedido), estime a economia da semana com o gasto que o medir.py mostrou, e mude uma rotina por vez, medindo antes e depois.
 ```
 
 ## O resultado em uma tabela
@@ -38,13 +38,13 @@ Numa tarefa só, também sem ganho: `--disable-slash-commands` (0,0914 contra 0,
 
 **A causa medida:** numa sessão nova, o texto da tarefa entra antes de um bloco fixo de ~21 mil tokens. Mesmo texto em outra pasta grava 3,4 mil; texto novo grava ~21 mil. Por isso fila, escada e mesma pasta não ajudam, e o lote e a bifurcação ajudam (a tarefa entra depois da entrada já gravada).
 
-## A proposta (rotinas INEMA, 7 dias até 03/12/2026)
+## A proposta (rotinas ARCKHÉ AI, 7 dias até 03/12/2026)
 
 | Rotina | Sessões | Equivalente (mi) | % só abrir | Mudança | Corte estimado (mi/semana) |
 |---|---|---|---|---|---|
 | Leitores simulados (personas) | 1.292 | 198,7 | 95% | base + 5 galhos | 117 |
 | Juiz do vídeo (QA viral, 3 votos) | 1.116 | 189,7 | 88% | base + 3 galhos | 81 |
-| Tradução (`inema-traduz`) | 1.112 | 81,0 | 75% | lote de 5 | 49 |
+| Tradução (`arckhe-traduz`) | 1.112 | 81,0 | 75% | lote de 5 | 49 |
 | **Total** | | | | | **247 (22% das rotinas, 13% do total)** |
 
 Equivalente = tokens ponderados pelo preço relativo: entrada 1; gravar no cache 5 min 1,25; 1 h 2; ler do cache 0,1; saída 5. Os cortes de leitores e juiz são estimativa (razão galho/sessão nova = 0,18, medida na tradução) e precisam ser medidos no sistema de verdade, porque a base leva o roteiro e as imagens. Teto: mesmo zerando a abertura dessas três rotinas, o ganho máximo é 22% do total; 576 mi das rotinas estão em tarefas longas ainda não classificadas.
@@ -141,7 +141,7 @@ A base fica no cache por até 1 h. O `total_cost_usd` de um galho inclui o da ba
 | 4 | Repetir os que importam | `python3 kit/repetir.py --rodadas 2` | ⚙️ script (🤖 `claude -p`) |
 | 4b | Medir a carga fixa | `python3 kit/medir-entrada.py medicoes/entrada-config.json` | ⚙️ script (🤖 `claude -p`) |
 | 5 | Projetar o corte | `medicoes/projecao.json` | 🧠 sessão com o Nei |
-| 6 | Aplicar numa rotina | lote no `inema-traduz`; base + galhos no explicavideo/rtex | 🧠 sessão com o Nei |
+| 6 | Aplicar numa rotina | lote no `arckhe-traduz`; base + galhos no explicavideo/rtex | 🧠 sessão com o Nei |
 | 7 | Medir a semana seguinte e publicar antes × depois | `python3 kit/medir.py --dias 7` + guia | 🧠 sessão com o Nei |
 
 Hoje o estudo está no passo 5, com a carga fixa medida (4b) e os kits em construção. Os passos 6 e 7 esperam o sim do Nei.

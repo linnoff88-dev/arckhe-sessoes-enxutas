@@ -35,7 +35,7 @@ def arquivo_tarefas():
 
 
 def preparar(_a):
-    for p in ("A", "B", "repo-inematds"):
+    for p in ("A", "B", "repo-linnoff88-dev"):
         (RAIZ / p).mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, str(AQUI.parent / "kit" / "configuracao.py"), "--saida", str(RAIZ / "proposta")],
                    check=True, stdout=subprocess.DEVNULL)
@@ -44,7 +44,7 @@ def preparar(_a):
     if not (RAIZ / "video.mp4").exists() or (RAIZ / "video.mp4").stat().st_size == 0:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=duration=5:size=640x360:rate=24",
                         "-f", "lavfi", "-i", "sine=duration=5", "-shortest", str(RAIZ / "video.mp4")], check=True)
-    repo = RAIZ / "repo-inematds"
+    repo = RAIZ / "repo-linnoff88-dev"
     if not (repo / ".git").exists():
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
         (repo / "README.md").write_text("# repo de teste da bancada\n")

@@ -2,20 +2,20 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Lean Sessions](guia/assets/banner-en.jpg)](https://inematds.github.io/sessoes-enxutas/guia/en/)
+[![Lean Sessions](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sessoes-enxutas/guia/en/)
 
 ## What it is
 
-An open INEMA study on why Claude's usage limit runs out early when automated routines are running (in INEMA's systems, they account for 60% of the week's spend). In the routines, each task opens a new Claude Code session, which writes about 21,000 tokens before it starts. We measured 4,426 sessions in one week, tested 11 ways of opening them with real tasks, and propose changes backed by numbers: group tasks into one request (batch), or open a base session and fork from it. It only needs Claude Code on a subscription; nothing uses the API.
+An open ARCKHÉ AI study on why Claude's usage limit runs out early when automated routines are running (in ARCKHÉ AI's systems, they account for 60% of the week's spend). In the routines, each task opens a new Claude Code session, which writes about 21,000 tokens before it starts. We measured 4,426 sessions in one week, tested 11 ways of opening them with real tasks, and propose changes backed by numbers: group tasks into one request (batch), or open a base session and fork from it. It only needs Claude Code on a subscription; nothing uses the API.
 
 ## 📖 Guide
 
-Full guide (the study explained, with the numbers): **https://inematds.github.io/sessoes-enxutas/guia/en/**
+Full guide (the study explained, with the numbers): **https://linnoff88-dev.github.io/arckhe-sessoes-enxutas/guia/en/**
 
 ## To paste into your AI
 
 ```
-Read the repository https://github.com/inematds/sessoes-enxutas (the README and the kit folder). Run medir.py on my Claude Code logs and tell me, in plain language, which routines open the most sessions, how much each one spends, and how much of that is just for opening the session. Then tell me, for each routine, whether it suits a batch (tasks that don't give opinions) or a base session with forks (opinions that need to stay independent), and how much I would save per week. Don't change any of my programs before I say yes. With my yes: run testar.py with texts from one of my tasks (options --textos and --pedido), estimate the week's savings using the spend that medir.py showed, and change one routine at a time, measuring before and after.
+Read the repository https://github.com/linnoff88-dev/arckhe-sessoes-enxutas (the README and the kit folder). Run medir.py on my Claude Code logs and tell me, in plain language, which routines open the most sessions, how much each one spends, and how much of that is just for opening the session. Then tell me, for each routine, whether it suits a batch (tasks that don't give opinions) or a base session with forks (opinions that need to stay independent), and how much I would save per week. Don't change any of my programs before I say yes. With my yes: run testar.py with texts from one of my tasks (options --textos and --pedido), estimate the week's savings using the spend that medir.py showed, and change one routine at a time, measuring before and after.
 ```
 
 ## The result in one table
@@ -38,13 +38,13 @@ On a single task, also no gain: `--disable-slash-commands` (0.0914 versus 0.0915
 
 **The measured cause:** in a new session, the task text enters before a fixed block of ~21,000 tokens. The same text in another folder writes 3.4 thousand; new text writes ~21,000. That's why queueing, staircase, and same folder don't help, while batch and forking do (the task comes after the input that has already been written).
 
-## The proposal (INEMA routines, 7 days through 12/03/2026)
+## The proposal (ARCKHÉ AI routines, 7 days through 12/03/2026)
 
 | Routine | Sessions | Equivalent (M) | % just opening | Change | Estimated cut (M/week) |
 |---|---|---|---|---|---|
 | Simulated readers (personas) | 1,292 | 198.7 | 95% | base + 5 forks | 117 |
 | Video judge (viral QA, 3 votes) | 1,116 | 189.7 | 88% | base + 3 forks | 81 |
-| Translation (`inema-traduz`) | 1,112 | 81.0 | 75% | batch of 5 | 49 |
+| Translation (`arckhe-traduz`) | 1,112 | 81.0 | 75% | batch of 5 | 49 |
 | **Total** | | | | | **247 (22% of routines, 13% of total)** |
 
 Equivalent = tokens weighted by relative price: input 1; writing to the 5-min cache 1.25; 1 h 2; reading from the cache 0.1; output 5. The cuts for readers and judge are estimates (fork/new-session ratio = 0.18, measured on translation) and need to be measured in the real system, because the base carries the script and the images. Ceiling: even if the opening cost of these three routines went to zero, the maximum gain is 22% of the total; 576 M of the routines are in long tasks not yet classified.
@@ -141,7 +141,7 @@ The base stays in the cache for up to 1 h. A fork's `total_cost_usd` includes th
 | 4 | Repeat the ones that matter | `python3 kit/repetir.py --rodadas 2` | ⚙️ script (🤖 `claude -p`) |
 | 4b | Measure the fixed load | `python3 kit/medir-entrada.py medicoes/entrada-config.json` | ⚙️ script (🤖 `claude -p`) |
 | 5 | Project the cut | `medicoes/projecao.json` | 🧠 session with Nei |
-| 6 | Apply to a routine | batch in `inema-traduz`; base + forks in explicavideo/rtex | 🧠 session with Nei |
+| 6 | Apply to a routine | batch in `arckhe-traduz`; base + forks in explicavideo/rtex | 🧠 session with Nei |
 | 7 | Measure the following week and publish before × after | `python3 kit/medir.py --dias 7` + guide | 🧠 session with Nei |
 
 Today the study is at step 5, with the fixed load measured (4b) and the kits under construction. Steps 6 and 7 are waiting for Nei's yes.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Kit 3, modo sombra, na tradução: os mesmos pedidos reais em três braços, sem tocar no inema-traduz real.
+"""Kit 3, modo sombra, na tradução: os mesmos pedidos reais em três braços, sem tocar no arckhe-traduz real.
 
-  normal  = como o inema-traduz chama hoje: claude -p, Sonnet 5.5, conta inematds, --tools "", na pasta de quem chamou
+  normal  = como o arckhe-traduz chama hoje: claude -p, Sonnet 5.5, conta linnoff88-dev, --tools "", na pasta de quem chamou
             (carrega CLAUDE.md global e da pasta, hooks e plugins).
   enxuto  = igual, mas --setting-sources project,local + sem CLAUDE.md, numa pasta vazia fora da home.
   lote    = enxuto + os pedidos curtos juntos numa chamada só (resposta em JSON por id, conferida por script).
@@ -15,7 +15,7 @@ from pathlib import Path
 
 H = Path.home()
 RAIZ = Path("/var/tmp/bancada-se")
-CONTA = str(H / ".claude-inematds")
+CONTA = str(H / ".claude-linnoff88-dev")
 PESO = {"input_tokens": 1, "cache_creation_input_tokens": 2, "cache_read_input_tokens": 0.1, "output_tokens": 5}
 
 

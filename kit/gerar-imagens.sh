@@ -2,11 +2,11 @@
 # Gera capa, banners (PT/EN/ES, live + grade) e fotos dos perfis do guia — Codex image_gen (assinatura).
 set -u
 R=~/projetos/sessoes-enxutas
-G=~/.claude-inematds/skills/projetos-landing-guia/assets/gerar-banner.sh
+G=~/.claude-linnoff88-dev/skills/projetos-landing-guia/assets/gerar-banner.sh
 mkdir -p $R/guia/assets $R/capa
 LOG=$R/medicoes/imagens.log; : > $LOG
 
-node ~/.claude/skills/capa-inema/assets/gerar-capa.cjs --repo $R \
+node ~/.claude/skills/capa-arckhe/assets/gerar-capa.cjs --repo $R \
   --title "Sessões enxutas" --cat "Claude Code" \
   --save-raw $R/guia/assets/hero.png --gerador auto >>$LOG 2>&1 &
 
